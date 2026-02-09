@@ -1,0 +1,8 @@
+sst-env.d.ts
+sst.pyi
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
