@@ -809,6 +809,9 @@ class ListThumbnailsResponse(BaseModel):
 MergeStatus = TranscodingStatus
 MergeQuality = VideoQuality
 MergeOutputFormat = Literal["mp4", "webm"]
+# "auto" matches the orientation of the first visual input; explicit values
+# force the canvas, with the quality preset setting the short edge
+MergeAspectRatio = Literal["auto", "16:9", "9:16", "1:1"]
 
 
 class TextOverlayShadow(BaseModel):
@@ -872,6 +875,7 @@ class MergeOutputConfig(BaseModel):
 
     format: MergeOutputFormat | None = None
     quality: MergeQuality | None = None
+    aspect_ratio: MergeAspectRatio | None = Field(default=None, alias="aspectRatio")
     filename: str | None = None
 
 
@@ -898,6 +902,7 @@ class MergeJob(BaseModel):
     audio_track_asset_id: str | None = Field(default=None, alias="audioTrackAssetId")
     output_format: MergeOutputFormat = Field(alias="outputFormat")
     output_quality: MergeQuality = Field(alias="outputQuality")
+    output_aspect_ratio: MergeAspectRatio = Field(default="auto", alias="outputAspectRatio")
     output_filename: str | None = Field(default=None, alias="outputFilename")
     output_asset_id: str | None = Field(default=None, alias="outputAssetId")
     status: MergeStatus
