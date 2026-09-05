@@ -51,8 +51,8 @@ dev = [
 [project.urls]
 Homepage = "https://stack0.dev"
 Documentation = "https://stack0.dev/docs"
-Repository = "https://github.com/CampbellVentures/stack0"
-Changelog = "https://github.com/CampbellVentures/stack0/releases"
+Repository = "https://github.com/stack0dev/stack0"
+Changelog = "https://github.com/stack0dev/stack0/releases"
 
 [build-system]
 requires = ["hatchling"]
